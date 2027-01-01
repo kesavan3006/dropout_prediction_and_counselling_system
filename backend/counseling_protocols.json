@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "description": "Institutional counseling protocols modelled as a state-space graph. Nodes are counseling actions; g is staff effort; effects give the fraction of a risk flag's severity that the action removes; dependencies model realistic ordering constraints.",
+  "settings": {
+    "high_risk_probability": 0.60,
+    "medium_risk_probability": 0.30,
+    "target_residual_points": 10.0,
+    "flag_min_severity": 5.0
+  },
+  "actions": [
+    {
+      "id": "warning_email", "name": "Automated Warning & Check-in Email", "short": "Warning Email",
+      "category": "outreach", "g": 1, "prerequisites": [],
+      "description": "Automated early-warning message inviting the student to a check-in. Required first contact before any staffed intervention.",
+      "effects": {"FINANCIAL_TUITION": 0.10, "ACADEMIC_SEM1_FAILURE": 0.10, "ACADEMIC_SEM2_DECLINE": 0.10, "SOCIOECONOMIC_VULNERABILITY": 0.10, "SPECIAL_SUPPORT_NEEDED": 0.10}
+    },
+    {
+      "id": "financial_review", "name": "Financial Aid / Bursar Urgent Review", "short": "Bursar Review",
+      "category": "financial", "g": 4, "prerequisites": ["warning_email"],
+      "description": "Bursar reviews the tuition account, lifts holds and arranges an instalment plan.",
+      "effects": {"FINANCIAL_TUITION": 0.90, "SOCIOECONOMIC_VULNERABILITY": 0.20}
+    },
+    {
+      "id": "hardship_grant", "name": "Emergency Scholarship / Hardship Grant Screening", "short": "Hardship Grant",
+      "category": "financial", "g": 3, "prerequisites": ["warning_email"],
+      "description": "Screens the student for emergency scholarship or hardship funding.",
+      "effects": {"SOCIOECONOMIC_VULNERABILITY": 0.55, "FINANCIAL_TUITION": 0.45}
+    },
+    {
+      "id": "academic_advisor", "name": "Academic Advisor Assignment & Study Plan", "short": "Advisor + Study Plan",
+      "category": "academic", "g": 4, "prerequisites": ["warning_email"],
+      "description": "Assigns a dedicated academic advisor who builds a semester study plan and course-load adjustment.",
+      "effects": {"ACADEMIC_SEM1_FAILURE": 0.60, "ACADEMIC_SEM2_DECLINE": 0.60, "SPECIAL_SUPPORT_NEEDED": 0.25}
+    },
+    {
+      "id": "peer_tutoring", "name": "Peer Tutoring Program", "short": "Peer Tutoring",
+      "category": "academic", "g": 5, "prerequisites": ["warning_email"],
+      "description": "Weekly peer-tutoring sessions for the failing curricular units.",
+      "effects": {"ACADEMIC_SEM1_FAILURE": 0.55, "ACADEMIC_SEM2_DECLINE": 0.50}
+    },
+    {
+      "id": "wellness_counseling", "name": "Student Wellness / Displacement Support Counseling", "short": "Wellness Support",
+      "category": "wellness", "g": 5, "prerequisites": ["warning_email"],
+      "description": "Counseling for displaced, international or special-needs students: housing, belonging, accommodations.",
+      "effects": {"SOCIOECONOMIC_VULNERABILITY": 0.80, "SPECIAL_SUPPORT_NEEDED": 0.85}
+    },
+    {
+      "id": "dean_escalation", "name": "HOD / Dean Escalation Meeting", "short": "Dean Escalation",
+      "category": "escalation", "g": 10, "prerequisites": ["warning_email"],
+      "description": "High-cost catch-all meeting with the Head of Department or Dean touching every open issue.",
+      "effects": {"FINANCIAL_TUITION": 0.45, "ACADEMIC_SEM1_FAILURE": 0.45, "ACADEMIC_SEM2_DECLINE": 0.45, "SOCIOECONOMIC_VULNERABILITY": 0.45, "SPECIAL_SUPPORT_NEEDED": 0.45}
+    }
+  ],
+  "dependencies": [
+    {
+      "action": "peer_tutoring", "blocked_by_flag": "FINANCIAL_TUITION",
+      "effectiveness_multiplier": 0.20, "extra_cost": 3,
+      "reason": "A student with an unresolved tuition hold cannot attend or benefit from tutoring."
+    },
+    {
+      "action": "academic_advisor", "blocked_by_flag": "FINANCIAL_TUITION",
+      "effectiveness_multiplier": 0.50, "extra_cost": 1,
+      "reason": "Study plans are only half as effective while the student is at risk of being de-registered for unpaid fees."
+    }
+  ],
+  "static_rules": {
+    "FINANCIAL_TUITION": ["financial_review", "hardship_grant"],
+    "ACADEMIC_SEM1_FAILURE": ["academic_advisor", "peer_tutoring"],
+    "ACADEMIC_SEM2_DECLINE": ["academic_advisor", "peer_tutoring"],
+    "SOCIOECONOMIC_VULNERABILITY": ["wellness_counseling", "hardship_grant"],
+    "SPECIAL_SUPPORT_NEEDED": ["wellness_counseling"]
+  }
+}

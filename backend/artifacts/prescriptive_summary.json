@@ -1,0 +1,115 @@
+{
+  "settings": {
+    "high_risk_probability": 0.6,
+    "medium_risk_probability": 0.3,
+    "target_residual_points": 10.0,
+    "flag_min_severity": 5.0
+  },
+  "test_set": {
+    "n_students": 280,
+    "n_needing_intervention": 279,
+    "astar_mean_cost": 10.200716845878135,
+    "static_mean_cost": 17.089605734767026,
+    "mean_cost_saved": 6.888888888888889,
+    "pct_cost_saved": 40.310402684563755,
+    "pct_students_astar_cheaper": 84.22939068100358,
+    "pct_students_equal": 10.75268817204301,
+    "pct_students_astar_costlier": 5.017921146953405,
+    "static_goal_reached_pct": 92.831541218638,
+    "astar_goal_reached_pct": 100.0,
+    "like_for_like": {
+      "n_students": 259,
+      "astar_mean_cost": 9.397683397683398,
+      "static_mean_cost": 16.934362934362934,
+      "mean_cost_saved": 7.536679536679537,
+      "pct_cost_saved": 44.50524395804833,
+      "astar_never_costlier": true
+    },
+    "static_effective_mean_cost": 17.089605734767026,
+    "static_penalties_mean": 0.0,
+    "mean_steps": 3.086021505376344,
+    "dean_escalation_pct": 7.168458781362006,
+    "mean_runtime_ms": 0.1492078853046595,
+    "mean_nodes_expanded": 3.261648745519713,
+    "financial_before_academic": {
+      "n_applicable": 62,
+      "pct_correct_order": 100.0,
+      "academic_steps_total": 454,
+      "academic_steps_run_while_tuition_open": 0
+    },
+    "mean_flags_per_student": 2.738351254480287,
+    "mean_unmapped_risk_points": 13.783290669832292
+  },
+  "active_pool": {
+    "n_students": 334,
+    "n_needing_intervention": 327,
+    "astar_mean_cost": 9.892966360856269,
+    "static_mean_cost": 17.079510703363916,
+    "mean_cost_saved": 7.186544342507645,
+    "pct_cost_saved": 42.07699194270367,
+    "pct_students_astar_cheaper": 85.62691131498471,
+    "pct_students_equal": 5.81039755351682,
+    "pct_students_astar_costlier": 8.56269113149847,
+    "static_goal_reached_pct": 91.13149847094802,
+    "astar_goal_reached_pct": 100.0,
+    "like_for_like": {
+      "n_students": 298,
+      "astar_mean_cost": 8.899328859060402,
+      "static_mean_cost": 16.97986577181208,
+      "mean_cost_saved": 8.080536912751677,
+      "pct_cost_saved": 47.58893280632411,
+      "astar_never_costlier": true
+    },
+    "static_effective_mean_cost": 17.079510703363916,
+    "static_penalties_mean": 0.0,
+    "mean_steps": 3.015290519877676,
+    "dean_escalation_pct": 8.868501529051988,
+    "mean_runtime_ms": 0.14709785932721714,
+    "mean_nodes_expanded": 3.2048929663608563,
+    "financial_before_academic": {
+      "n_applicable": 39,
+      "pct_correct_order": 100.0,
+      "academic_steps_total": 495,
+      "academic_steps_run_while_tuition_open": 0
+    },
+    "mean_flags_per_student": 2.452599388379205,
+    "mean_unmapped_risk_points": 19.75195486633768
+  },
+  "sensitivity": {
+    "target": [
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      14.0
+    ],
+    "astar": [
+      15.95,
+      12.201,
+      10.201,
+      8.625,
+      7.04
+    ],
+    "static": [
+      17.086,
+      17.086,
+      17.09,
+      17.148,
+      17.237
+    ],
+    "static_goal_pct": [
+      45.52,
+      81.362,
+      92.832,
+      97.473,
+      99.635
+    ],
+    "dean_pct": [
+      49.462,
+      18.638,
+      7.168,
+      2.527,
+      0.365
+    ]
+  }
+}

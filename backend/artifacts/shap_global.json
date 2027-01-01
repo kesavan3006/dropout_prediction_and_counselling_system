@@ -1,0 +1,151 @@
+{
+  "base_value": 0.4527648091316223,
+  "n_samples": 726,
+  "mean_additivity_error": 0.011393250610759584,
+  "importance": [
+    {
+      "feature": "Curricular units 2nd sem (approved)",
+      "mean_abs_shap": 0.22205088870736178
+    },
+    {
+      "feature": "Curricular units 1st sem (approved)",
+      "mean_abs_shap": 0.09896351527231691
+    },
+    {
+      "feature": "Curricular units 2nd sem (grade)",
+      "mean_abs_shap": 0.055703773222200124
+    },
+    {
+      "feature": "Tuition fees up to date",
+      "mean_abs_shap": 0.043478848364650616
+    },
+    {
+      "feature": "Course",
+      "mean_abs_shap": 0.04127292107920324
+    },
+    {
+      "feature": "Scholarship holder",
+      "mean_abs_shap": 0.032821804491372814
+    },
+    {
+      "feature": "Curricular units 2nd sem (evaluations)",
+      "mean_abs_shap": 0.03160533817183594
+    },
+    {
+      "feature": "Curricular units 2nd sem (enrolled)",
+      "mean_abs_shap": 0.03113357010226255
+    },
+    {
+      "feature": "Curricular units 1st sem (credited)",
+      "mean_abs_shap": 0.0300085636961022
+    },
+    {
+      "feature": "Curricular units 1st sem (enrolled)",
+      "mean_abs_shap": 0.029275599105705607
+    },
+    {
+      "feature": "Gender",
+      "mean_abs_shap": 0.024644969703536808
+    },
+    {
+      "feature": "Debtor",
+      "mean_abs_shap": 0.023884303974074324
+    },
+    {
+      "feature": "Application mode",
+      "mean_abs_shap": 0.023733430441550796
+    },
+    {
+      "feature": "Father's occupation",
+      "mean_abs_shap": 0.019347105371669417
+    },
+    {
+      "feature": "Displaced",
+      "mean_abs_shap": 0.019060807804198762
+    },
+    {
+      "feature": "Curricular units 1st sem (evaluations)",
+      "mean_abs_shap": 0.01723194730667076
+    },
+    {
+      "feature": "Mother's occupation",
+      "mean_abs_shap": 0.017195171314607353
+    },
+    {
+      "feature": "Unemployment rate",
+      "mean_abs_shap": 0.014269077690927631
+    },
+    {
+      "feature": "Mother's qualification",
+      "mean_abs_shap": 0.013470880344033974
+    },
+    {
+      "feature": "Father's qualification",
+      "mean_abs_shap": 0.012784104939857934
+    },
+    {
+      "feature": "Curricular units 2nd sem (credited)",
+      "mean_abs_shap": 0.012226132763302209
+    },
+    {
+      "feature": "GDP",
+      "mean_abs_shap": 0.011532400389044628
+    },
+    {
+      "feature": "Inflation rate",
+      "mean_abs_shap": 0.009879732616689535
+    },
+    {
+      "feature": "Admission grade",
+      "mean_abs_shap": 0.009812849032715305
+    },
+    {
+      "feature": "Age at enrollment",
+      "mean_abs_shap": 0.00708996622430777
+    },
+    {
+      "feature": "Previous qualification (grade)",
+      "mean_abs_shap": 0.007036659608850674
+    },
+    {
+      "feature": "Curricular units 1st sem (grade)",
+      "mean_abs_shap": 0.006316262245904161
+    },
+    {
+      "feature": "Application order",
+      "mean_abs_shap": 0.004776632338608321
+    },
+    {
+      "feature": "Curricular units 2nd sem (without evaluations)",
+      "mean_abs_shap": 0.003919229186390633
+    },
+    {
+      "feature": "Previous qualification",
+      "mean_abs_shap": 0.0035878695418649254
+    },
+    {
+      "feature": "Curricular units 1st sem (without evaluations)",
+      "mean_abs_shap": 0.002760638928944125
+    },
+    {
+      "feature": "Marital status",
+      "mean_abs_shap": 0.0024957351958251922
+    },
+    {
+      "feature": "Daytime/evening attendance",
+      "mean_abs_shap": 0.0018899631541922078
+    },
+    {
+      "feature": "Nacionality",
+      "mean_abs_shap": 0.0011578375573826467
+    },
+    {
+      "feature": "Educational special needs",
+      "mean_abs_shap": 0.0006747915345915247
+    },
+    {
+      "feature": "International",
+      "mean_abs_shap": 0.0005176460501398848
+    }
+  ]
+}

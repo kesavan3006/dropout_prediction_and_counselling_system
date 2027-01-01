@@ -1,0 +1,27 @@
+{
+  "total_records": 4424,
+  "labeled_records": 3630,
+  "active_enrolled_records": 794,
+  "raw_class_counts": {
+    "Graduate": 2209,
+    "Dropout": 1421,
+    "Enrolled": 794
+  },
+  "n_original_features": 36,
+  "n_transformed_features": 111,
+  "train_size": 2904,
+  "test_size": 726,
+  "fit_size": 2613,
+  "val_size": 291,
+  "train_dropout_rate": 0.3915289256198347,
+  "test_dropout_rate": 0.39118457300275483,
+  "fit_class_counts_before_smote": {
+    "graduate": 1590,
+    "dropout": 1023
+  },
+  "fit_class_counts_after_smote": {
+    "graduate": 1590,
+    "dropout": 1590
+  },
+  "delimiter": ";"
+}

@@ -1,0 +1,264 @@
+{
+  "student_id": 1744,
+  "probability": 0.9970067143440247,
+  "flags": {
+    "ACADEMIC_SEM2_DECLINE": 26.193,
+    "FINANCIAL_TUITION": 13.406,
+    "ACADEMIC_SEM1_FAILURE": 9.722,
+    "SOCIOECONOMIC_VULNERABILITY": 5.12
+  },
+  "plan": {
+    "target_residual_points": 10.0,
+    "flags": {
+      "ACADEMIC_SEM2_DECLINE": 26.193,
+      "FINANCIAL_TUITION": 13.406,
+      "ACADEMIC_SEM1_FAILURE": 9.722,
+      "SOCIOECONOMIC_VULNERABILITY": 5.12
+    },
+    "unreachable_flags": [],
+    "goal_reached": true,
+    "total_cost": 8.0,
+    "steps": [
+      {
+        "step": 1,
+        "action_id": "warning_email",
+        "action_name": "Automated Warning & Check-in Email",
+        "short_name": "Warning Email",
+        "category": "outreach",
+        "base_cost": 1.0,
+        "step_cost": 1.0,
+        "penalty": null,
+        "g": 1.0,
+        "h": 4.0,
+        "f": 5.0,
+        "remaining_after": {
+          "ACADEMIC_SEM2_DECLINE": 23.574,
+          "FINANCIAL_TUITION": 12.065,
+          "ACADEMIC_SEM1_FAILURE": 8.75,
+          "SOCIOECONOMIC_VULNERABILITY": 4.608
+        },
+        "reasoning": "Mandatory first contact that unlocks all staffed interventions. Reduces ACADEMIC_SEM2_DECLINE 26.2\u219223.6 pts; FINANCIAL_TUITION 13.4\u219212.1 pts; ACADEMIC_SEM1_FAILURE 9.7\u21928.7 pts; SOCIOECONOMIC_VULNERABILITY 5.1\u21924.6 pts."
+      },
+      {
+        "step": 2,
+        "action_id": "hardship_grant",
+        "action_name": "Emergency Scholarship / Hardship Grant Screening",
+        "short_name": "Hardship Grant",
+        "category": "financial",
+        "base_cost": 3.0,
+        "step_cost": 3.0,
+        "penalty": null,
+        "g": 4.0,
+        "h": 4.0,
+        "f": 8.0,
+        "remaining_after": {
+          "ACADEMIC_SEM2_DECLINE": 23.574,
+          "FINANCIAL_TUITION": 6.636,
+          "ACADEMIC_SEM1_FAILURE": 8.75,
+          "SOCIOECONOMIC_VULNERABILITY": 2.074
+        },
+        "reasoning": "Reduces FINANCIAL_TUITION 12.1\u21926.6 pts; SOCIOECONOMIC_VULNERABILITY 4.6\u21922.1 pts. Neutralizes FINANCIAL_TUITION."
+      },
+      {
+        "step": 3,
+        "action_id": "academic_advisor",
+        "action_name": "Academic Advisor Assignment & Study Plan",
+        "short_name": "Advisor + Study Plan",
+        "category": "academic",
+        "base_cost": 4.0,
+        "step_cost": 4.0,
+        "penalty": null,
+        "g": 8.0,
+        "h": 0.0,
+        "f": 8.0,
+        "remaining_after": {
+          "ACADEMIC_SEM2_DECLINE": 9.429,
+          "FINANCIAL_TUITION": 6.636,
+          "ACADEMIC_SEM1_FAILURE": 3.5,
+          "SOCIOECONOMIC_VULNERABILITY": 2.074
+        },
+        "reasoning": "Reduces ACADEMIC_SEM2_DECLINE 23.6\u21929.4 pts; ACADEMIC_SEM1_FAILURE 8.7\u21923.5 pts. Scheduled after FINANCIAL_TUITION was cleared, so it runs at full effectiveness. Neutralizes ACADEMIC_SEM2_DECLINE."
+      }
+    ],
+    "alternatives": [
+      {
+        "label": "Financial first",
+        "first_action_id": "financial_review",
+        "first_action_name": "Financial Aid / Bursar Urgent Review",
+        "sequence": [
+          "warning_email",
+          "financial_review",
+          "academic_advisor"
+        ],
+        "sequence_names": [
+          "Warning Email",
+          "Bursar Review",
+          "Advisor + Study Plan"
+        ],
+        "decision_node": {
+          "g": 5.0,
+          "h": 4.0,
+          "f": 9.0
+        },
+        "total_cost": 9.0,
+        "extra_cost_vs_optimal": 1.0,
+        "penalties_incurred": 0,
+        "reason": "Higher total staff cost: best completion after starting with Bursar Review is 9 vs 8 (+1).",
+        "decision": "Rejected"
+      },
+      {
+        "label": "Academic first",
+        "first_action_id": "academic_advisor",
+        "first_action_name": "Academic Advisor Assignment & Study Plan",
+        "sequence": [
+          "warning_email",
+          "academic_advisor",
+          "hardship_grant",
+          "peer_tutoring"
+        ],
+        "sequence_names": [
+          "Warning Email",
+          "Advisor + Study Plan",
+          "Hardship Grant",
+          "Peer Tutoring"
+        ],
+        "decision_node": {
+          "g": 6.0,
+          "h": 5.0,
+          "f": 11.0
+        },
+        "total_cost": 14.0,
+        "extra_cost_vs_optimal": 6.0,
+        "penalties_incurred": 1,
+        "reason": "Advisor + Study Plan before FINANCIAL_TUITION is cleared runs at \u00d70.50 effectiveness and costs +1 extra (g=6, h=5, f=11); best completion costs 14 vs 8.",
+        "decision": "Rejected"
+      },
+      {
+        "label": "Escalation first",
+        "first_action_id": "dean_escalation",
+        "first_action_name": "HOD / Dean Escalation Meeting",
+        "sequence": [
+          "warning_email",
+          "dean_escalation",
+          "academic_advisor"
+        ],
+        "sequence_names": [
+          "Warning Email",
+          "Dean Escalation",
+          "Advisor + Study Plan"
+        ],
+        "decision_node": {
+          "g": 11.0,
+          "h": 4.0,
+          "f": 15.0
+        },
+        "total_cost": 15.0,
+        "extra_cost_vs_optimal": 7.0,
+        "penalties_incurred": 0,
+        "reason": "Higher total staff cost: best completion after starting with Dean Escalation is 15 vs 8 (+7).",
+        "decision": "Rejected"
+      },
+      {
+        "label": "Academic first",
+        "first_action_id": "peer_tutoring",
+        "first_action_name": "Peer Tutoring Program",
+        "sequence": [
+          "warning_email",
+          "peer_tutoring",
+          "hardship_grant",
+          "academic_advisor"
+        ],
+        "sequence_names": [
+          "Warning Email",
+          "Peer Tutoring",
+          "Hardship Grant",
+          "Advisor + Study Plan"
+        ],
+        "decision_node": {
+          "g": 9.0,
+          "h": 4.0,
+          "f": 13.0
+        },
+        "total_cost": 16.0,
+        "extra_cost_vs_optimal": 8.0,
+        "penalties_incurred": 1,
+        "reason": "Peer Tutoring before FINANCIAL_TUITION is cleared runs at \u00d70.20 effectiveness and costs +3 extra (g=9, h=4, f=13); best completion costs 16 vs 8.",
+        "decision": "Rejected"
+      }
+    ],
+    "initial_node": {
+      "g": 0.0,
+      "h": 5.0,
+      "f": 5.0
+    },
+    "residual": {
+      "ACADEMIC_SEM2_DECLINE": 9.429,
+      "FINANCIAL_TUITION": 6.636,
+      "ACADEMIC_SEM1_FAILURE": 3.5,
+      "SOCIOECONOMIC_VULNERABILITY": 2.074
+    },
+    "stats": {
+      "expanded": 3,
+      "generated": 9,
+      "runtime_ms": 0.486
+    },
+    "note": ""
+  },
+  "static": {
+    "matched_flags": [
+      "FINANCIAL_TUITION",
+      "ACADEMIC_SEM1_FAILURE",
+      "ACADEMIC_SEM2_DECLINE",
+      "SOCIOECONOMIC_VULNERABILITY"
+    ],
+    "ordered": false,
+    "actions": [
+      {
+        "action_id": "warning_email",
+        "action_name": "Automated Warning & Check-in Email",
+        "short_name": "Warning Email",
+        "g": 1.0
+      },
+      {
+        "action_id": "financial_review",
+        "action_name": "Financial Aid / Bursar Urgent Review",
+        "short_name": "Bursar Review",
+        "g": 4.0
+      },
+      {
+        "action_id": "hardship_grant",
+        "action_name": "Emergency Scholarship / Hardship Grant Screening",
+        "short_name": "Hardship Grant",
+        "g": 3.0
+      },
+      {
+        "action_id": "academic_advisor",
+        "action_name": "Academic Advisor Assignment & Study Plan",
+        "short_name": "Advisor + Study Plan",
+        "g": 4.0
+      },
+      {
+        "action_id": "peer_tutoring",
+        "action_name": "Peer Tutoring Program",
+        "short_name": "Peer Tutoring",
+        "g": 5.0
+      },
+      {
+        "action_id": "wellness_counseling",
+        "action_name": "Student Wellness / Displacement Support Counseling",
+        "short_name": "Wellness Support",
+        "g": 5.0
+      }
+    ],
+    "total_cost": 22.0,
+    "effective_cost": 22.0,
+    "penalties_incurred": 0,
+    "goal_reached": true,
+    "residual": {
+      "ACADEMIC_SEM2_DECLINE": 4.715,
+      "FINANCIAL_TUITION": 0.664,
+      "ACADEMIC_SEM1_FAILURE": 1.575,
+      "SOCIOECONOMIC_VULNERABILITY": 0.332
+    }
+  }
+}
